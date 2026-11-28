@@ -28,7 +28,7 @@
 
     nix-gl = {
       # url = "github:nix-community/nixgl";
-      url = "github:KeeTraxx/nixgl/fix-nvidia-kernel-param"; # https://github.com/nix-community/nixGL/pull/221
+      url = "github:catouc/nixGL"; # https://github.com/nix-community/nixGL/pull/226
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.flake-utils.follows = "flake-utils";
     };

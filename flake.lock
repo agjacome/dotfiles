@@ -130,17 +130,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1780323343,
-        "narHash": "sha256-TqVmAh3N0apQNMGxZgMnqVMF0jnAH0B9YfEujqK+Of8=",
-        "owner": "KeeTraxx",
-        "repo": "nixgl",
-        "rev": "51471fb4760efda2defba73bc1c264b7ba5364c2",
+        "lastModified": 1789676650,
+        "narHash": "sha256-VOfuHfE70n8fnB4mwETQSJqVW0gW9X79rc5CKWLQ6vM=",
+        "owner": "catouc",
+        "repo": "nixGL",
+        "rev": "83a154719e5d8f68f89e5148d123dcb129b976c3",
         "type": "github"
       },
       "original": {
-        "owner": "KeeTraxx",
-        "ref": "fix-nvidia-kernel-param",
-        "repo": "nixgl",
+        "owner": "catouc",
+        "repo": "nixGL",
         "type": "github"
       }
     },
