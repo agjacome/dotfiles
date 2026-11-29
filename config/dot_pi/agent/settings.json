@@ -1,19 +1,15 @@
 {
-  "lastChangelogVersion": "1.3.0",
-  "defaultProvider": "openai",
-  "defaultModel": "gpt-6.1-sol",
-  "defaultThinkingLevel": "xhigh",
-  "modelThinkingLevels": {
-    "openai/gpt-6.1-sol": "xhigh",
-    "claude-code/claude-opus-5-5": "xhigh"
-  },
+  "lastChangelogVersion": "1.6.0",
+  "defaultProvider": "gemini-app",
+  "defaultModel": "gemini-neon",
+  "defaultThinkingLevel": "medium",
   "branchSummary": {
     "skipPrompt": false
   },
   "cacheWarming": "streaming",
   "collapseChangelog": true,
   "compaction": {
-    "enabled": false
+    "enabled": true
   },
   "defaultProjectTrust": "always",
   "doubleEscapeAction": "tree",
@@ -43,6 +39,7 @@
   "packages": [
     "ssh://git@github.com/agjacome/pi-extensions",
     "npm:pi-web-access",
+    "npm:pi-gemini-app",
     "https://github.com/earendil-works/pi-claude-code"
   ]
 }
