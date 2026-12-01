@@ -25,11 +25,11 @@
       spotify
       unixtools.watch
 
-      (tableplus.overrideAttrs (oldAttrs: {
-        version = "704";
+      (tableplus.overrideAttrs (_: {
+        version = "854";
         src = fetchurl {
-          url = "https://files.tableplus.com/macos/704/TablePlus.dmg";
-          hash = "sha256-u+vxksWZBUVtQRiR707S993rnuj3ofZaPvBglJlq1T8=";
+          url = "https://files.tableplus.com/macos/854/TablePlus.dmg";
+          hash = "sha256-h5AGZii/fIDBdxdPMCgF+UOXpxEJsGbLJT2AtLre50Q=";
         };
       }))
     ];
