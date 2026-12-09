@@ -37,6 +37,7 @@
       mr
 
       # ai
+      antigravity-cli
       claude-code
       pi-coding-agent
 

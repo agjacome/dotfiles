@@ -1,7 +1,7 @@
 {
-  "lastChangelogVersion": "1.6.0",
-  "defaultProvider": "gemini-app",
-  "defaultModel": "gemini-neon",
+  "lastChangelogVersion": "1.8.0",
+  "defaultProvider": "antigravity",
+  "defaultModel": "gemini-4-neon",
   "defaultThinkingLevel": "medium",
   "branchSummary": {
     "skipPrompt": false
@@ -37,9 +37,9 @@
   "treeFilterMode": "no-tools",
   "tuiMode": "regular",
   "packages": [
-    "ssh://git@github.com/agjacome/pi-extensions",
+    "https://github.com/earendil-works/pi-claude-code",
+    "npm:@estebanforge/pi-antigravity-bridge",
     "npm:pi-web-access",
-    "npm:pi-gemini-app",
-    "https://github.com/earendil-works/pi-claude-code"
+    "ssh://git@github.com/agjacome/pi-extensions"
   ]
 }
