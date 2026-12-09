@@ -83,14 +83,14 @@ in
     fonts.fontconfig.enable = true;
 
     # dms plugins
-    home.file.".config/DankMaterialShell/themes/gruvboxMulti" = {
+    home.file.".config/dms/themes/gruvboxMulti" = {
       source = "${dmsPluginRegistry}/themes/gruvbox-multi";
       force = true;
     };
 
-    home.file.".config/DankMaterialShell/plugins/dankPinentry".source =
+    home.file.".config/dms/plugins/dankPinentry".source =
       inputs.dank-pinentry.packages.${pkgs.stdenv.hostPlatform.system}.dms-plugin;
 
-    home.file.".config/DankMaterialShell/plugins/dmsPass".source = dmsPassPlugin;
+    home.file.".config/dms/plugins/dmsPass".source = dmsPassPlugin;
   };
 }
