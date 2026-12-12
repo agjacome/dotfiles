@@ -1,6 +1,6 @@
 {
-  "lastChangelogVersion": "1.8.0",
-  "defaultProvider": "antigravity",
+  "lastChangelogVersion": "1.9.0",
+  "defaultProvider": "google-ai-ultra",
   "defaultModel": "gemini-4-neon",
   "defaultThinkingLevel": "medium",
   "branchSummary": {
@@ -38,7 +38,6 @@
   "tuiMode": "regular",
   "packages": [
     "https://github.com/earendil-works/pi-claude-code",
-    "npm:@estebanforge/pi-antigravity-bridge",
     "npm:pi-web-access",
     "ssh://git@github.com/agjacome/pi-extensions"
   ]
