@@ -1,18 +1,20 @@
-#!/bin/bash
+#!/usr/bin/env bash
 set -euo pipefail
-IFS=$'\t\n'
 
 declare -r dotfiles_dir="$HOME/.dotfiles"
 
-if [[ ! -d $dotfiles_dir ]]; then
-    echo "Directory $dotfiles_dir does not exist - Nothing to update."
-    exit 1;
+if [[ ! -d "$dotfiles_dir" ]]; then
+    echo "Directory $dotfiles_dir does not exist - Nothing to update." >&2
+    exit 1
 fi
 
-pushd $dotfiles_dir 2>&1 > /dev/null
+cd "$dotfiles_dir"
 
 git pull
-home-manager switch --impure --flake ./#{{ .flakeProfile }}
+{{ if eq .chezmoi.os "darwin" -}}
+/run/current-system/sw/bin/darwin-rebuild switch --sudo --flake "./#{{ .flakeProfile }}"
+home-manager switch --flake "./#{{ .flakeProfile }}"
+{{- else -}}
+home-manager switch --impure --flake "./#{{ .flakeProfile }}"
+{{- end }}
 chezmoi apply
-
-popd 2>&1 > /dev/null

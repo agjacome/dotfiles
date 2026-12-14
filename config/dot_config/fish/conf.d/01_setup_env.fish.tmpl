@@ -11,7 +11,11 @@ if not set -q __fish_profile_sourced; and test -f /etc/profile
     set -gx __fish_profile_sourced 1
 end
 
+{{ if eq .chezmoi.os "darwin" -}}
+fish_add_path -gmp $HOME/.local/bin {{ .nixProfile }}/bin /run/current-system/sw/bin /opt/homebrew/bin /opt/homebrew/sbin
+{{- else -}}
 fish_add_path -gmp $HOME/.local/bin {{ .nixProfile }}/bin
+{{- end }}
 
 {{ if ne .chezmoi.os "darwin" -}}
 set -gx BROWSER vivaldi
