@@ -104,7 +104,14 @@ function setup_chezmoi() {
         chezmoi init -S "$dotfiles_dir" --promptString "flakeProfile=${profile}"
     fi
 
-    chezmoi apply -S "$dotfiles_dir" --exclude externals
+    chezmoi apply -S "$dotfiles_dir" --exclude externals,encrypted
+    if [[ -f "$HOME/.config/chezmoi/key.txt" ]]; then
+        chezmoi apply -S "$dotfiles_dir" --include encrypted
+    else
+        printf "\e[33m%s\e[m\n" \
+            "Warning: ~/.config/chezmoi/key.txt missing; skipped encrypted files" >&2
+    fi
+
     if ! chezmoi apply -S "$dotfiles_dir" --include externals; then
         printf "\e[33m%s\e[m\n" \
             "Warning: failed to apply chezmoi externals (configure SSH keys and re-run chezmoi apply)" >&2

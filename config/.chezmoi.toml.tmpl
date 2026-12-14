@@ -1,11 +1,10 @@
-{{ $passphrase := promptStringOnce . "passphrase" "chezmoi passphrase" -}}
 {{ $flakeProfile := promptStringOnce . "flakeProfile" "flake profile" -}}
 {{ $gitSigningKey := promptStringOnce . "gitSigningKey" "git signing key (optional)" -}}
 {{ $sshKey := promptStringOnce . "sshKey" "ssh key target in ~/.ssh (optional)" -}}
 {{ $defaultPinentry := printf "%s/.nix-profile/bin/%s" .chezmoi.homeDir (ternary "pinentry-mac" "pinentry-dms" (eq .chezmoi.os "darwin")) -}}
 
 sourceDir = "{{ .chezmoi.homeDir }}/.dotfiles"
-encryption = "gpg"
+encryption = "age"
 
 [data]
   boldFonts = true
@@ -22,13 +21,7 @@ encryption = "gpg"
   autoPush = false
   autoCommit = false
 
-[gpg]
-  symmetric = true
-  args = [
-    "--batch",
-    "--passphrase",
-    {{ $passphrase | quote }},
-    "--no-symkey-cache",
-    "--quiet"
-  ]
+[age]
+  identity = "{{ .chezmoi.homeDir }}/.config/chezmoi/key.txt"
+  recipient = "age1905pc3c8cdn3e3dquzexf5ewhm0htp072ettw3p5n2zsqpfw8dfq5t2d4u"
 
