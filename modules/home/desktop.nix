@@ -31,7 +31,6 @@ in
     nixpkgs.config.permittedInsecurePackages = [ "ventoy-1.1.18" ];
 
     home.packages = with pkgs; [
-      aria2
       cava
       detox
       dux-gop
