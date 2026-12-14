@@ -1,3 +1,5 @@
+status is-interactive; or return
+
 abbr cp    "cp -ir"
 abbr cowp  "cp -ir --reflink=always"
 abbr df    "df -hT"
