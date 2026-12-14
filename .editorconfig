@@ -1,0 +1,4 @@
+root = true
+
+[config/dot_config/dms/*.json]
+insert_final_newline = false
