@@ -1,6 +1,6 @@
 status is-interactive; or return
 
-if test -z $DISPLAY; and test -z $WAYLAND_DISPLAY; and ! test -z $XDG_VTNR; and test $XDG_VTNR -le 2
+if test -z "$DISPLAY"; and test -z "$WAYLAND_DISPLAY"; and test "$XDG_VTNR" = 1
     exec tbsm
 end
 
