@@ -1,5 +1,5 @@
-{
-  "lastChangelogVersion": "1.9.0",
+#!/usr/bin/env -S jq -j -s -f
+((.[0] // {}) | with_entries(select(.key | IN("lastChangelogVersion", "extensionChangelogVersions")))) + {
   "defaultProvider": "google-ai-ultra",
   "defaultModel": "gemini-4-neon",
   "defaultThinkingLevel": "medium",
@@ -39,6 +39,8 @@
   "packages": [
     "https://github.com/earendil-works/pi-claude-code",
     "npm:pi-web-access",
-    "ssh://git@github.com/agjacome/pi-extensions"
+    "ssh://git@github.com/agjacome/pi-extensions",
+    "npm:@ff-labs/pi-fff",
+    "npm:pirc-extension"
   ]
 }
