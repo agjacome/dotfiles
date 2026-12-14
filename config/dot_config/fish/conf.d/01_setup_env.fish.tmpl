@@ -1,9 +1,17 @@
-if ! set -q __fish_profile_sourced; and test -f /etc/profile
-  fenv source /etc/profile
-  set -gx __fish_profile_sourced 1
+set -l nix_fish_share {{ .nixProfile }}/share/fish
+set -l bootstrap_nix_vendor 0
+if not contains $nix_fish_share/vendor_functions.d $fish_function_path
+    set bootstrap_nix_vendor 1
+    test -d $nix_fish_share/vendor_functions.d; and set -a fish_function_path $nix_fish_share/vendor_functions.d
+    test -d $nix_fish_share/vendor_completions.d; and set -a fish_complete_path $nix_fish_share/vendor_completions.d
 end
 
-fish_add_path -gmp $HOME/.local/bin $HOME/.nix-profile/bin
+if not set -q __fish_profile_sourced; and test -f /etc/profile
+    fenv source /etc/profile
+    set -gx __fish_profile_sourced 1
+end
+
+fish_add_path -gmp $HOME/.local/bin {{ .nixProfile }}/bin
 
 {{ if ne .chezmoi.os "darwin" -}}
 set -gx BROWSER vivaldi
@@ -18,3 +26,9 @@ set -gx LESS -R -X
 set -gx PAGER less
 set -gx QUOTING_STYLE literal
 set -fx LOCALE_ARCHIVE /usr/lib/locale/locale-archive
+
+if test $bootstrap_nix_vendor -eq 1; and test -d $nix_fish_share/vendor_conf.d
+    for f in $nix_fish_share/vendor_conf.d/*.fish
+        test -f $__fish_config_dir/conf.d/(path basename $f); or source $f
+    end
+end
