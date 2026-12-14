@@ -82,5 +82,5 @@ action = "CreateNewWindow"
 {{ if .forceLoginShell -}}
 [terminal.shell]
 program = "login"
-args = ["-fp", "{{ .username -}}" ]
+args = ["-fp", "{{ .chezmoi.username -}}" ]
 {{- end }}
