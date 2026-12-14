@@ -20,7 +20,6 @@
 .icons
 .local/bin/mount-tmpfs
 .local/bin/wallhaven-sync
-.local/share/applications
 .local/share/dbus-1
 {{ end }}
 
