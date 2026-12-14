@@ -1,11 +1,13 @@
 [user]
 name = "Alberto G. Jácome"
 email = "{{ .gitEmail }}"
+{{- if .gitSigningKey }}
 
 [signing]
 behavior = "own"
 backend = "gpg"
 key = "{{ .gitSigningKey }}"
+{{- end }}
 
 [ui]
 default-command = "log"

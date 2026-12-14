@@ -1,7 +1,9 @@
 [user]
     name  = Alberto G. Jácome
     email = {{ .gitEmail }}
+{{- if .gitSigningKey }}
     signingkey = {{ .gitSigningKey }}
+{{- end }}
 
 [github]
     user = agjacome
@@ -11,10 +13,11 @@
     editor       = nvim
     excludesfile = ~/.config/git/ignore
     pager        = delta
-    whitespace   = trailing-space,space-before-tab,indent-with-non-tab
+    whitespace   = trailing-space,space-before-tab,indent-with-non-tab{{- if .gitSigningKey }}
 
 [commit]
     gpgsign = true
+{{- end }}
 [diff]
     algorithm = histogram
     noprefix = true
