@@ -1,1 +1,4 @@
+{{- $self := printf "%s/.ssh/id_ed25519" .chezmoi.homeDir -}}
+{{- if and .sshKey (ne .sshKey "id_ed25519") (ne .sshKey $self) -}}
 {{ .sshKey }}
+{{- end -}}
