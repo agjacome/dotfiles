@@ -69,7 +69,6 @@
       overlays = {
         additions = final: _: {
           helium = inputs.helium.packages.${final.stdenv.hostPlatform.system}.default;
-          tbsm = final.callPackage ./pkgs/tbsm { };
         };
         stable = final: _: {
           stablepkgs = import stable {

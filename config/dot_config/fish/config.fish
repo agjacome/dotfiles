@@ -1,7 +1,7 @@
 status is-interactive; or return
 
-if test -z "$DISPLAY"; and test -z "$WAYLAND_DISPLAY"; and test "$XDG_VTNR" = 1
-    exec tbsm
+if test -z "$DISPLAY"; and test -z "$WAYLAND_DISPLAY"; and test "$XDG_VTNR" = 1; and type -q niri-session
+    exec niri-session
 end
 
 set -g theme_title_display_process yes

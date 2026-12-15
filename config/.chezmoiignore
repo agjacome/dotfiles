@@ -9,12 +9,10 @@
 .config/niri
 .config/streamlink
 .config/systemd
-.config/tbsm
 .config/udiskie
 .config/user-dirs.conf
 .config/user-dirs.dirs
 .config/user-dirs.locale
-.config/wayland-sessions
 .config/xdg-desktop-portal
 .config/zathura
 .icons

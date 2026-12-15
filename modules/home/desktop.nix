@@ -42,7 +42,6 @@ in
       spotify
       streamlink
       swayimg
-      tbsm
       ventoy
       wl-clipboard
       xdg-desktop-portal-gnome
