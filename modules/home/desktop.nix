@@ -39,7 +39,6 @@ in
       gimp
       nirius
       ripgrep-all
-      spmd
       spotify
       streamlink
       swayimg

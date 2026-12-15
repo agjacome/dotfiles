@@ -70,7 +70,6 @@
         additions = final: _: {
           helium = inputs.helium.packages.${final.stdenv.hostPlatform.system}.default;
           tbsm = final.callPackage ./pkgs/tbsm { };
-          spmd = final.callPackage ./pkgs/spmd { };
         };
         stable = final: _: {
           stablepkgs = import stable {
