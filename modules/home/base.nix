@@ -60,7 +60,7 @@ in
       fishPlugins.autopair
       fishPlugins.done
       fishPlugins.foreign-env
-      (fishPlugins.fzf-fish.overrideAttrs { meta.broken = false; })
+      fishPlugins.fzf-fish
       fzf
       gnupg
       home-manager

@@ -59,7 +59,7 @@ in
 
       # gpu-accelerated packages
       (config.lib.nixGL.wrap alacritty)
-      (config.lib.nixGL.wrap dms-shell)
+      (config.lib.nixGL.wrap dux-shell)
       (config.lib.nixGL.wrap helium)
       (config.lib.nixGL.wrap mpv)
       (config.lib.nixGL.wrap obs-studio)
