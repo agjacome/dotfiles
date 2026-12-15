@@ -2,30 +2,30 @@
 set -euo pipefail
 
 # format: path:depth
-declare -r search_paths=("$HOME/src:2" "$HOME/.dotfiles:0" "$HOME/.config/nvim:0")
+declare -ra search_paths=("$HOME/src:2" "$HOME/.dotfiles:0" "$HOME/.config/nvim:0")
 
-declare -r directories=$(
-    for path in ${search_paths[@]}; do
-        args=(${path//:/ })
-        find ${args[0]} -mindepth ${args[1]} -maxdepth ${args[1]} -type d
-    done
-)
+selected_dir="$(
+    for entry in "${search_paths[@]}"; do
+        dir="${entry%:*}"
+        depth="${entry##*:}"
+        if [[ -d "$dir" ]]; then
+            find "$dir" -mindepth "$depth" -maxdepth "$depth" -type d
+        fi
+    done | fzf --reverse --cycle --ansi
+)" || exit 0
 
-declare -r selected_dir=$(echo "$directories" | fzf --reverse --cycle --ansi)
-
-if [[ -z $selected_dir ]]; then
-    exit 1
+if [[ -z "$selected_dir" ]]; then
+    exit 0
 fi
 
-declare -r session_name=$(basename $selected_dir | sed 's/[^a-zA-Z0-9]//g')
-declare -r session_exists=$(tmux has-session -t $session_name 2> /dev/null || echo 1)
+declare -r session_name="$(basename "$selected_dir" | sed 's/[^a-zA-Z0-9]//g')"
 
-if [[ $session_exists -eq 1 ]]; then
-    tmux new-session -d -s $session_name -c $selected_dir > /dev/null 2>&1
+if ! tmux has-session -t "=${session_name}" 2>/dev/null; then
+    tmux new-session -d -s "$session_name" -c "$selected_dir" >/dev/null 2>&1
 fi
 
-if [[ -z ${TMUX+x} ]]; then
-    tmux attach-session -t $session_name
+if [[ -z "${TMUX+x}" ]]; then
+    tmux attach-session -t "=${session_name}"
 else
-    tmux switch-client -t $session_name
+    tmux switch-client -t "=${session_name}"
 fi

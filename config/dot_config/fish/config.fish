@@ -49,4 +49,4 @@ set -g fish_pager_color_selected_completion
 set -g fish_pager_color_selected_description
 set -g fish_pager_color_selected_prefix
 
-bind ctrl-t $HOME/.local/bin/tmux-session
+bind ctrl-t "$HOME/.local/bin/tmux-session; commandline -f repaint"
