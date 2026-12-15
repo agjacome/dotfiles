@@ -13,8 +13,21 @@
   };
 
   config = lib.mkIf config.systems.darwin.enable {
-    nix.settings = {
-      trusted-users = [ config.user.name ];
+    nix = {
+      gc = {
+        automatic = true;
+        interval = [
+          {
+            Hour = 3;
+            Minute = 15;
+          }
+        ];
+        options = "--delete-older-than 3d";
+      };
+      optimise.automatic = true;
+      settings = {
+        trusted-users = [ config.user.name ];
+      };
     };
 
     system = {

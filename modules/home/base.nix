@@ -91,6 +91,16 @@ in
       zoxide
     ];
 
+    services.home-manager.autoExpire = {
+      enable = true;
+      frequency = "daily";
+      timestamp = "-3 days";
+      store = {
+        cleanup = true;
+        options = "--delete-older-than 3d";
+      };
+    };
+
     home.stateVersion = "25.11";
   };
 }
