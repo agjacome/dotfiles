@@ -66,13 +66,6 @@
       homeModules = import ./modules/home;
       darwinModules = import ./modules/darwin;
 
-    in
-    rec {
-      formatter = {
-        x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.nixfmt;
-        aarch64-darwin = nixpkgs.legacyPackages.aarch64-darwin.nixfmt;
-      };
-
       overlays = {
         additions = final: _: {
           helium = inputs.helium.packages.${final.stdenv.hostPlatform.system}.default;
@@ -81,16 +74,22 @@
         };
         stable = final: _: {
           stablepkgs = import stable {
-            system = final.system;
+            system = final.stdenv.hostPlatform.system;
             config = final.config;
           };
         };
       };
+    in
+    {
+      inherit overlays;
+
+      formatter = {
+        x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.nixfmt;
+        aarch64-darwin = nixpkgs.legacyPackages.aarch64-darwin.nixfmt;
+      };
 
       darwinConfigurations = {
         "frontify" = darwinSystem {
-          pkgs = nixpkgs.legacyPackages.aarch64-darwin;
-          system = "aarch64-darwin";
           modules = darwinModules ++ [ ./hosts/frontify/system.nix ];
         };
       };
