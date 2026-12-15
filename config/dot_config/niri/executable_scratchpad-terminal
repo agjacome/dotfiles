@@ -10,7 +10,15 @@ fi
 
 alacritty --class "$scratchpad_app_id" --title "$scratchpad_app_id" >/dev/null 2>&1 &
 
-sleep 0.2
+timeout 5 jq -ne --arg id "$scratchpad_app_id" '
+    first(
+        inputs
+        | (
+            (.WindowsChanged.windows // empty | .[]),
+            (.WindowOpenedOrChanged.window // empty)
+        )
+        | select(.app_id == $id)
+    )
+' < <(niri msg -j event-stream) >/dev/null
 
-nirius scratchpad-toggle --app-id "$scratchpad_match" >/dev/null 2>&1
-nirius scratchpad-show --app-id "$scratchpad_match" >/dev/null 2>&1
+nirius scratchpad-toggle --no-move --app-id "$scratchpad_match" >/dev/null 2>&1
