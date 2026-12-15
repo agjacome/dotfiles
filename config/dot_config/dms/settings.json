@@ -120,7 +120,7 @@
   "networkPreference": "wifi",
   "cursorSettings": {
     "theme": "Vanilla-DMZ",
-    "size": 16,
+    "size": 24,
     "niri": {
       "hideWhenTyping": false,
       "hideAfterInactiveMs": 0
