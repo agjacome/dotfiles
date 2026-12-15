@@ -35,13 +35,9 @@ in
       detox
       dux-gop
       inputs.dank-pinentry.packages.${pkgs.stdenv.hostPlatform.system}.pinentry-dms
-      ffmpeg
-      gimp
       nirius
       ripgrep-all
-      spotify
       streamlink
-      swayimg
       ventoy
       wl-clipboard
       xdg-desktop-portal-gnome
@@ -58,10 +54,14 @@ in
       # gpu-accelerated packages
       (config.lib.nixGL.wrap alacritty)
       (config.lib.nixGL.wrap dux-shell)
+      (config.lib.nixGL.wrap ffmpeg)
+      (config.lib.nixGL.wrap gimp)
       (config.lib.nixGL.wrap helium)
       (config.lib.nixGL.wrap mpv)
       (config.lib.nixGL.wrap obs-studio)
       (config.lib.nixGL.wrap quickshell)
+      (config.lib.nixGL.wrap spotify)
+      (config.lib.nixGL.wrap swayimg)
       (config.lib.nixGL.wrap vivaldi)
 
       # fonts
