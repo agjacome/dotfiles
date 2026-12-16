@@ -72,6 +72,7 @@ in
       graphviz
       gron
       jq
+      nixfmt
       parallel
       sqlit-tui
       vimv
