@@ -14,5 +14,6 @@ if type -q zoxide
 end
 
 if type -q fnm
+    set -gx PATH (string match -v '*/fnm_multishells/*' -- $PATH)
     fnm env --use-on-cd --corepack-enabled --log-level quiet --shell fish | source
 end
