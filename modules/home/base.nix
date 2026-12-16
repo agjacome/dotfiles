@@ -31,6 +31,7 @@ in
     nix.package = lib.mkDefault pkgs.nix;
     nix.settings = {
       experimental-features = "nix-command flakes";
+      http2 = false;
 
       substituters = [
         "https://cache.nixos.org/"
