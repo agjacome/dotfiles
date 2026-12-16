@@ -1,12 +1,49 @@
-#!/bin/bash
+#!/usr/bin/env bash
 set -euo pipefail
+shopt -s nullglob
 
-profile_dir="$HOME/.local/state/nix/profiles"
-current=$(readlink "$profile_dir/home-manager" | grep -o '[0-9]*')
+declare -r profile_dir="${XDG_STATE_HOME:-$HOME/.local/state}/nix/profiles"
 
-new=${2:-$current}
-old=${1:-$((new - 1))}
+if [[ $# -gt 2 ]]; then
+    echo "usage: hm-diff [old [new]]" >&2
+    exit 1
+fi
 
-nix store diff-closures \
-  "$profile_dir/home-manager-${old}-link" \
-  "$profile_dir/home-manager-${new}-link"
+if [[ $# -eq 0 ]]; then
+    mapfile -t gens < <(
+        for link in "$profile_dir"/home-manager-[0-9]*-link; do
+            gen="${link#"$profile_dir/home-manager-"}"
+            gen="${gen%-link}"
+            if [[ "$gen" =~ ^[0-9]+$ ]]; then
+                printf '%s\n' "$gen"
+            fi
+        done | sort -n
+    )
+    if [[ ${#gens[@]} -lt 2 ]]; then
+        echo "hm-diff: fewer than 2 home-manager generations available" >&2
+        exit 1
+    fi
+    old="${gens[-2]}"
+    new="${gens[-1]}"
+else
+    old="$1"
+    if [[ $# -eq 2 ]]; then
+        new="$2"
+    else
+        target="$(readlink "$profile_dir/home-manager")"
+        new="${target#home-manager-}"
+        new="${new%-link}"
+    fi
+fi
+
+declare -r old_link="$profile_dir/home-manager-${old}-link"
+declare -r new_link="$profile_dir/home-manager-${new}-link"
+
+for link in "$old_link" "$new_link"; do
+    if [[ ! -e "$link" ]]; then
+        echo "hm-diff: generation link not found: $link" >&2
+        exit 1
+    fi
+done
+
+nix store diff-closures "$old_link" "$new_link"
