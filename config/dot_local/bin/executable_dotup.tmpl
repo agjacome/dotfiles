@@ -15,6 +15,6 @@ git pull
 /run/current-system/sw/bin/darwin-rebuild switch --sudo --flake "./#{{ .flakeProfile }}"
 home-manager switch --flake "./#{{ .flakeProfile }}"
 {{- else -}}
-home-manager switch --impure --flake "./#{{ .flakeProfile }}"
+home-manager switch --impure --option tarball-ttl 604800 --flake "./#{{ .flakeProfile }}"
 {{- end }}
 chezmoi apply
