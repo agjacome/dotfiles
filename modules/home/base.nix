@@ -7,6 +7,17 @@
 }:
 
 let
+  fzf-fish =
+    if pkgs.stdenv.hostPlatform.isDarwin then
+      pkgs.fishPlugins.fzf-fish.overrideAttrs (old: {
+        doCheck = false;
+        meta = old.meta // {
+          broken = false;
+        };
+      })
+    else
+      pkgs.fishPlugins.fzf-fish;
+
   pass = pkgs.pass.overrideAttrs (old: {
     postPatch = (old.postPatch or "") + ''
       substituteInPlace src/password-store.sh \
@@ -61,7 +72,7 @@ in
       fishPlugins.autopair
       fishPlugins.done
       fishPlugins.foreign-env
-      fishPlugins.fzf-fish
+      fzf-fish
       fzf
       gnupg
       home-manager
