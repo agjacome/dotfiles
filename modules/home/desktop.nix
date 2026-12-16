@@ -20,6 +20,14 @@ let
     rev = "be247a2029efc0df07d57236bad09754384cfb2f";
     hash = "sha256-40U/OTGTFf3lc4Q01/DYLw9xmRHvALq3GHyTytqcNlY=";
   };
+
+  ffmpeg = pkgs.symlinkJoin {
+    name = "ffmpeg-${pkgs.ffmpeg.version}";
+    paths = [
+      pkgs.ffmpeg.bin
+      pkgs.ffmpeg.man
+    ];
+  };
 in
 {
   options = {
