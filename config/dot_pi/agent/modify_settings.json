@@ -41,6 +41,7 @@
     "npm:pi-web-access",
     "ssh://git@github.com/agjacome/pi-extensions",
     "npm:@ff-labs/pi-fff",
-    "npm:pirc-extension"
+    "npm:pirc-extension",
+    "npm:@estebanforge/pi-antigravity-bridge"
   ]
 }
