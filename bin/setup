@@ -4,7 +4,10 @@ set -euo pipefail
 declare -r http_remote="https://github.com/agjacome/dotfiles.git"
 declare -r ssh_remote="git@github.com:agjacome/dotfiles.git"
 declare -r dotfiles_dir="$HOME/.dotfiles"
-declare -ra nix_flags=(--extra-experimental-features "nix-command flakes")
+declare -ra nix_flags=(
+    --extra-experimental-features "nix-command flakes"
+    --option http2 false
+)
 
 function ensure_nix_path() {
     for daemon_profile in \
@@ -35,8 +38,14 @@ function setup_nix() {
     fi
 
     local -r user="$(id -un)"
-    if ! grep -Eq "^trusted-users\\b.*\\b${user}\\b" /etc/nix/nix.conf 2>/dev/null; then
-        printf "trusted-users = root %s\n" "$user" | sudo tee -a /etc/nix/nix.conf >/dev/null
+    if ! awk -v u="$user" '
+        /^[[:space:]]*(extra-)?trusted-users[[:space:]]*=/ {
+            sub(/^[^=]*=/, "")
+            for (i = 1; i <= NF; i++) if ($i == u) found = 1
+        }
+        END { exit !found }
+    ' /etc/nix/nix.conf 2>/dev/null; then
+        printf "extra-trusted-users = %s\n" "$user" | sudo tee -a /etc/nix/nix.conf >/dev/null
     fi
 
     if command -v systemctl &>/dev/null \
@@ -53,9 +62,9 @@ function clone_repository() {
         return
     fi
 
-    nix "${nix_flags[@]}" shell nixpkgs#git --command bash -c \
-        "git clone '$http_remote' '$dotfiles_dir' && \
-        git -C '$dotfiles_dir' remote set-url origin '$ssh_remote'"
+    nix "${nix_flags[@]}" shell nixpkgs#git --command bash -euo pipefail -c \
+        'git clone "$1" "$2" && git -C "$2" remote set-url origin "$3"' \
+        _ "$http_remote" "$dotfiles_dir" "$ssh_remote"
 }
 
 function setup_darwin() {
@@ -65,9 +74,12 @@ function setup_darwin() {
         return
     fi
 
-    if ! nix "${nix_flags[@]}" eval --raw \
-        "${dotfiles_dir}#darwinConfigurations.${profile}.system.drvPath" &>/dev/null
-    then
+    local has_darwin
+    has_darwin="$(
+        nix "${nix_flags[@]}" eval --json "${dotfiles_dir}#darwinConfigurations" \
+            --apply "builtins.hasAttr \"${profile}\""
+    )"
+    if [[ "$has_darwin" != "true" ]]; then
         return
     fi
 
