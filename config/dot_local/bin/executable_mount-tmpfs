@@ -1,9 +1,20 @@
 #!/usr/bin/env bash
+set -euo pipefail
 
-declare -r dir=${1:-./tmp};
-declare -r uid=$(id -u);
-declare -r gid=$(id -g);
+if [[ $# -gt 1 ]]; then
+    echo "usage: mount-tmpfs [dir]" >&2
+    exit 1
+fi
 
-[[ -d "$dir" ]] || mkdir -p "$dir";
+dir="${1:-./tmp}"
+mkdir -p "$dir"
 
-sudo mount -t tmpfs -o "rw,nodev,nosuid,relatime,size=2G,uid=$uid,gid=$gid,mode=700" tmpfs "$dir";
+if mountpoint -q "$dir"; then
+    echo "mount-tmpfs: '$dir' is already a mountpoint" >&2
+    exit 1
+fi
+
+uid="$(id -u)"
+gid="$(id -g)"
+
+sudo mount -t tmpfs -o "rw,nodev,nosuid,relatime,size=2G,uid=$uid,gid=$gid,mode=700" tmpfs "$dir"

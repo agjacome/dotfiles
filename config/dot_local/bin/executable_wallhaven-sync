@@ -1,30 +1,43 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-declare -r wallpapers=(
-	85ox3j.png
-	9mq26d.jpg
-	d6eedl.png
-	ex3lqw.png
-	jxvegm.png
-	pkw6y3.jpg
-	rrg1x1.png
-	v9z1dl.jpg
-	wq5797.png
+declare -r directory="$HOME/media/wallpapers"
+declare -ra wallpapers=(
+    85ox3j.png
+    9mq26d.jpg
+    d6eedl.png
+    ex3lqw.png
+    jxvegm.png
+    pkw6y3.jpg
+    rrg1x1.png
+    v9z1dl.jpg
+    wq5797.png
 )
 
-function download_wallpaper() {
-	local -r directory="${HOME}/media/wallpapers"
-	local -r url="https://w.wallhaven.cc/full/${1:0:2}/wallhaven-${1}"
+mkdir -p "$directory"
 
-	if [[ -f "${directory}/${1}" ]]; then
-		return
-	fi
+declare -a pending=()
+declare -a curl_args=()
+for file in "${wallpapers[@]}"; do
+    if [[ ! -s "$directory/$file" ]]; then
+        pending+=("$file")
+        curl_args+=(
+            --output "$directory/$file.part"
+            "https://w.wallhaven.cc/full/${file:0:2}/wallhaven-$file"
+        )
+    fi
+done
 
-	curl --silent --output "${directory}/${1}" "${url}"
-}
+if [[ ${#pending[@]} -eq 0 ]]; then
+    exit 0
+fi
 
-mkdir -p "${HOME}/media/wallpapers"
+trap 'for file in "${pending[@]}"; do rm -f "$directory/$file.part"; done' EXIT
 
-export -f download_wallpaper
-parallel --bar --jobs 5 --no-notice --timeout 60 download_wallpaper ::: "${wallpapers[@]}"
+curl --fail --location --remove-on-error --progress-bar \
+    --parallel --parallel-max 5 --max-time 60 \
+    "${curl_args[@]}"
+
+for file in "${pending[@]}"; do
+    mv "$directory/$file.part" "$directory/$file"
+done
